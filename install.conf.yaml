@@ -17,6 +17,9 @@
     # Espanso (Text Expander)
     ~/Library/Preferences/espanso:
       path: espanso
+    "~/Library/Application Support/com.mitchellh.ghostty/config":
+      path: ghostty/config
+      create: true
 
 - shell:
     # Homebrew first: prompts for ~/.dev_setup_enabled so the next step can link dev files

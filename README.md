@@ -60,6 +60,7 @@ Personal dotfiles repository for macOS setup and configuration. This repository 
 - `~/.ssh/config` → SSH client defaults and GitHub host aliases (`github-personal`, `github-work`, `github-ai`) aligned with the keys loaded in `~/.zshrc`
 - `~/.mackup.cfg` → Mackup configuration
 - `~/Library/Preferences/espanso` → Espanso configuration
+- `~/Library/Application Support/com.mitchellh.ghostty/config` → Ghostty terminal config
 
 **Homebrew (via [`setup_homebrew.zsh`](setup_homebrew.zsh)):**
 - **Taps** → [`brew/Brewfile.taps`](brew/Brewfile.taps) (always)
@@ -156,6 +157,7 @@ espanso stop      # Stop Espanso service
 │   └── Brewfile             # Main Brewfile (legacy; not driven by install)
 ├── dotbot/                  # Dotbot submodule (handles symlinking)
 ├── espanso/                 # Espanso text expander configuration
+├── ghostty/                 # Ghostty terminal config
 ├── git/                     # Git configuration files
 ├── ssh/                     # SSH client config (GitHub aliases + Keychain)
 ├── VSCode/                  # VSCode settings and extensions (dev only)

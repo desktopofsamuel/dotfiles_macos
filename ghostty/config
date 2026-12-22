@@ -1,0 +1,7 @@
+# Ghostty — managed in ~/.dotfiles/ghostty/config
+# Live path: ~/Library/Application Support/com.mitchellh.ghostty/config
+
+theme = Arcoiris
+keybind = shift+enter=text:\n
+command-palette-entry = title:"Git Clone Work", action:text: git remote add origin git@github-personal:desktopofsamuel/
+command-palette-entry = title: "ssh Hermes MBA", action:text: ssh desktopofsamuel@100.84.131.121

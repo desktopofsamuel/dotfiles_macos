@@ -5,10 +5,12 @@
 # Syntax highlighting for man pages using bat
 export MANPAGER="sh -c 'col -bx | bat -l man -p'"
 export HOMEBREW_CASK_OPTS="--no-quarantine"
-
+# Set EDITOR to be nano
+export EDITOR=nano
 
 # Change ZSH Options
 eval "$(try init ~/src/tries)"
+'@/'() { cd ~ }
 
 # Create Alias
 #alias ls='ls -lAFh'
@@ -62,6 +64,8 @@ esac
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+nvm alias default 24 >/dev/null
+nvm use 24 --silent
 eval "$(rbenv init - zsh)"
 
 # The next line updates PATH for the Google Cloud SDK.
@@ -75,3 +79,13 @@ export PATH="$PATH:/Users/desktopofsamuel/.local/bin"
 
 # Go
 export PATH="$PATH:/opt/homebrew/bin:$HOME/go/bin"
+
+# opencode
+export PATH=/Users/desktopofsamuel/.opencode/bin:$PATH
+
+export PATH="$HOME/go/bin:$PATH"
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/desktopofsamuel/.lmstudio/bin"
+# End of LM Studio CLI section
+
