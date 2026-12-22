@@ -27,7 +27,7 @@ Personal dotfiles repository for macOS setup and configuration. This repository 
    ```
    
    The script will:
-   - Create symlinks for all dotfiles (`.zshrc`, `.gitconfig`, etc.)
+   - Create symlinks for all dotfiles (`.zshrc`, `.gitconfig`, Ghostty, git hooks, etc.)
    - Install Homebrew **only if it is not already installed** (otherwise skips the official installer)
    - Run **`./setup_homebrew.zsh`**, which asks whether to enable the **development profile** (`~/.dev_setup_enabled`), then Homebrew / bundles / picker (NVM only if you answered **y**)
    - Run **`brew bundle`** for taps, then **CLI formulae** from [`brew/Brewfile.essential`](brew/Brewfile.essential) (always)
@@ -44,22 +44,18 @@ Personal dotfiles repository for macOS setup and configuration. This repository 
    source ~/.zshrc
    ```
 
-5. **Set up Espanso** (text expander):
-   ```zsh
-   espanso register  # Provide accessibility access
-   espanso start     # Start using Espanso
-   ```
-
 ## What Gets Installed
 
 ### Always Installed (Base Setup)
 
 **Symlinked Files:**
 - `~/.zshrc` → Base shell configuration
+- `~/.zshrc.dev` → Development overlay (conda, Android SDK, `code` PATH; nvm/pnpm/rbenv stay in base `zshrc`)
 - `~/.gitconfig` → Git configuration (GitHub HTTPS URLs rewrite to `git@github.com:…`)
+- `~/.gitconfig-personal` → Personal identity and SSH command for `~/Developer/`
+- `~/.githooks` → Global git hooks (chain to each repo’s own hooks)
 - `~/.ssh/config` → SSH client defaults and GitHub host aliases (`github-personal`, `github-work`, `github-ai`) aligned with the keys loaded in `~/.zshrc`
 - `~/.mackup.cfg` → Mackup configuration
-- `~/Library/Preferences/espanso` → Espanso configuration
 - `~/Library/Application Support/com.mitchellh.ghostty/config` → Ghostty terminal config
 
 **Homebrew (via [`setup_homebrew.zsh`](setup_homebrew.zsh)):**
@@ -87,12 +83,10 @@ If you enable the development profile when [`setup_homebrew.zsh`](setup_homebrew
 - Development CLI packages and VS Code extensions from `brew/Brewfile.dev` (GUI IDEs such as Cursor/VS Code are normally casks in `brew/casks.zsh` unless you list them only as MAS)
 
 **Development Shell Configuration Includes:**
-- NVM (Node Version Manager)
-- rbenv (Ruby version manager)
-- Python paths
-- pnpm, conda, gradle
-- Android Studio paths
-- Development aliases (Cursor, VSCode)
+- Python 3.10 PATH and the `code` CLI
+- conda, gradle, Android SDK
+- Development aliases (`c` for Cursor, `v` for VS Code)
+- NVM, pnpm, and rbenv stay in the base `zshrc` (do not reload them in `zshrc.dev`)
 
 ### macOS System Preferences
 The `setup_macos.zsh` script configures (always applied):
@@ -136,13 +130,6 @@ smartctl -a disk1s1
 source ~/.zshrc
 ```
 
-### Espanso Commands
-```zsh
-espanso register  # Grant accessibility access
-espanso start     # Start Espanso service
-espanso stop      # Stop Espanso service
-```
-
 ## Repository Structure
 
 ```
@@ -156,9 +143,9 @@ espanso stop      # Stop Espanso service
 │   ├── _sync_brewfiles_from_dump.py  # Merge bundle dumps into split Brewfiles
 │   └── Brewfile             # Main Brewfile (legacy; not driven by install)
 ├── dotbot/                  # Dotbot submodule (handles symlinking)
-├── espanso/                 # Espanso text expander configuration
 ├── ghostty/                 # Ghostty terminal config
 ├── git/                     # Git configuration files
+├── githooks/                # Global git hooks (chain to each repo)
 ├── ssh/                     # SSH client config (GitHub aliases + Keychain)
 ├── VSCode/                  # VSCode settings and extensions (dev only)
 ├── install                  # Main installation script

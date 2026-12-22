@@ -1,0 +1,22 @@
+#!/bin/sh
+# mainframe: copy gitignored local files into new worktrees
+here=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
+root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+script=""
+if [ -f "$root/scripts/copy-worktree-local-files.py" ]; then
+  script="$root/scripts/copy-worktree-local-files.py"
+elif [ -f "$here/copy-worktree-local-files.py" ]; then
+  script="$here/copy-worktree-local-files.py"
+fi
+if [ -n "$script" ]; then
+  python3 "$script" "$@" || true
+fi
+common=$(git rev-parse --git-common-dir 2>/dev/null) || exit 0
+local="$common/hooks/post-checkout"
+if [ -x "$local" ]; then
+  local_abs=$(CDPATH= cd -- "$(dirname "$local")" && pwd)/$(basename "$local")
+  if [ "$local_abs" != "$here/post-checkout" ] && [ "$local_abs" != "$here/$(basename "$0")" ]; then
+    exec "$local" "$@"
+  fi
+fi
+exit 0

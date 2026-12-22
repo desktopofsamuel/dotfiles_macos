@@ -1,0 +1,8 @@
+#!/bin/sh
+# mainframe: chain to repository git hooks
+common=$(git rev-parse --git-common-dir 2>/dev/null) || exit 0
+local="$common/hooks/push-to-checkout"
+if [ -x "$local" ]; then
+  exec "$local" "$@"
+fi
+exit 0

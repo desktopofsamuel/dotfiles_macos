@@ -30,3 +30,6 @@
 
 [includeIf "gitdir:~/Developer/"]
   path = ~/.gitconfig-personal
+
+[core]
+  hooksPath = ~/.githooks
